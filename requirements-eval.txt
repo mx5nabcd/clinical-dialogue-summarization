@@ -1,0 +1,12 @@
+# Optional. Install in a separate Python 3.10 environment for --full.
+evaluate>=0.4.3,<0.5
+datasets>=3,<4
+bert-score==0.3.13
+rouge-score==0.1.2
+absl-py
+nltk
+transformers==4.56.2
+torch>=2.6,<2.9
+numpy>=1.24,<2
+tensorflow>=2.13,<2.16
+BLEURT @ git+https://github.com/google-research/bleurt.git@master

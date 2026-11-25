@@ -1,0 +1,13 @@
+# Install a CUDA-enabled PyTorch build for your GPU before these notebook packages.
+torch>=2.6,<2.9
+transformers==4.56.2
+trl==0.23.1
+peft==0.17.1
+bitsandbytes==0.47.0
+captum==0.8.0
+accelerate>=1.4,<2
+datasets>=3,<5
+numpy>=1.24,<2
+matplotlib>=3.7,<4
+tensorboard>=2.13,<3
+jupyterlab>=4,<5
