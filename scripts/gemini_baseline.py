@@ -1,15 +1,4 @@
-"""Preview or run the three-shot Gemini baseline on official MTS-Dialog CSVs.
-
-From the repository root, put the training set and MEDIQA-Chat test set 1 in
-data/. Run "python scripts/gemini_baseline.py" to print the first prompt locally.
-For live inference, install google-genai, set GEMINI_API_KEY in the environment,
-then run "python scripts/gemini_baseline.py --generate --limit 5".
-This sends each selected test dialogue and its three training examples to Google.
-Score the result with "python scripts/score_predictions.py artifacts/gemini.csv".
-During generation, completed rows are flushed to the output path plus ".partial".
-An interrupted batch leaves that CSV available for scoring. Use a new --output
-path to start another run. The final filename appears after every row succeeds.
-"""
+"""Preview a three-shot clinical summarization prompt locally or generate predictions with Gemini."""
 
 import argparse
 import csv
@@ -118,8 +107,11 @@ def run(args):
             writer.writerow((prediction, reference))
             stream.flush()
     # Link the complete file under its final name atomically without replacing an existing run.
-    os.link(partial, args.output)
-    partial.unlink()
+    if os.name == "nt":
+        partial.rename(args.output)
+    else:
+        os.link(partial, args.output)
+        partial.unlink()
     print(f"Wrote {len(prompts)} predictions to {args.output}")
 
 
